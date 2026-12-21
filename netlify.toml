@@ -1,0 +1,21 @@
+# Site estático: não há build, o Netlify publica esta pasta como está.
+[build]
+  publish = "."
+
+# Imagens, fontes, CSS e JS ficam em cache no navegador por 7 dias.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# A página sempre é buscada de novo, para alterações aparecerem na hora.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
