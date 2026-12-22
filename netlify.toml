@@ -1,6 +1,7 @@
 # Site estático: não há build, o Netlify publica esta pasta como está.
 [build]
   publish = "."
+  functions = "netlify/functions"
 
 # Imagens, fontes, CSS e JS ficam em cache no navegador por 7 dias.
 [[headers]]
